@@ -67,9 +67,11 @@ export default function HistoryScreen() {
   if (loading) {
     return (
       <View style={styles.container}>
-        <Text style={styles.title}>Headache History</Text>
-        <View style={styles.loadingContainer}>
-          <Text style={styles.loadingText}>Loading...</Text>
+        <View style={styles.content}>
+          <Text style={styles.title}>Headache History</Text>
+          <View style={styles.loadingContainer}>
+            <Text style={styles.loadingText}>Loading...</Text>
+          </View>
         </View>
       </View>
     );
@@ -77,29 +79,31 @@ export default function HistoryScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Headache History</Text>
+      <View style={styles.content}>
+        <Text style={styles.title}>Headache History</Text>
 
-      {entries.length === 0 ? (
-        <View style={styles.emptyContainer}>
-          <FontAwesome name="history" size={64} color="#ccc" />
-          <Text style={styles.emptyTitle}>No headaches logged yet</Text>
-          <Text style={styles.emptySubtitle}>
-            Start tracking your headaches to see your history here
-          </Text>
-          <Link href="/new-headache" asChild>
-            <Pressable style={styles.emptyButton}>
-              <Text style={styles.emptyButtonText}>Log Your First Headache</Text>
-            </Pressable>
-          </Link>
-        </View>
-      ) : (
-        <FlatList
-          data={entries}
-          renderItem={renderItem}
-          keyExtractor={(item) => item.id}
-          contentContainerStyle={styles.listContainer}
-        />
-      )}
+        {entries.length === 0 ? (
+          <View style={styles.emptyContainer}>
+            <FontAwesome name="history" size={64} color="#ccc" />
+            <Text style={styles.emptyTitle}>No headaches logged yet</Text>
+            <Text style={styles.emptySubtitle}>
+              Start tracking your headaches to see your history here
+            </Text>
+            <Link href="/new-headache" asChild>
+              <Pressable style={styles.emptyButton}>
+                <Text style={styles.emptyButtonText}>Log Your First Headache</Text>
+              </Pressable>
+            </Link>
+          </View>
+        ) : (
+          <FlatList
+            data={entries}
+            renderItem={renderItem}
+            keyExtractor={(item) => item.id}
+            contentContainerStyle={styles.listContainer}
+          />
+        )}
+      </View>
     </View>
   );
 }
@@ -107,12 +111,17 @@ export default function HistoryScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    backgroundColor: '#f5f5f5',
+  },
+  content: {
+    flex: 1,
     padding: 20,
   },
   title: {
-    fontSize: 24,
+    fontSize: 28,
     fontWeight: 'bold',
     marginBottom: 20,
+    color: '#333',
   },
   loadingContainer: {
     flex: 1,
@@ -120,7 +129,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   loadingText: {
-    fontSize: 16,
+    fontSize: 18,
     color: '#666',
   },
   emptyContainer: {
@@ -130,11 +139,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 40,
   },
   emptyTitle: {
-    fontSize: 20,
+    fontSize: 24,
     fontWeight: '600',
     marginTop: 20,
-    marginBottom: 8,
+    marginBottom: 12,
     textAlign: 'center',
+    color: '#333',
   },
   emptySubtitle: {
     fontSize: 16,
@@ -144,41 +154,58 @@ const styles = StyleSheet.create({
   },
   emptyButton: {
     backgroundColor: '#007AFF',
-    paddingVertical: 12,
-    paddingHorizontal: 24,
-    borderRadius: 8,
+    paddingVertical: 14,
+    paddingHorizontal: 28,
+    borderRadius: 12,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
   emptyButtonText: {
     color: 'white',
-    fontSize: 16,
+    fontSize: 18,
     fontWeight: '600',
   },
   listContainer: {
     paddingBottom: 20,
   },
   headacheItem: {
-    backgroundColor: '#f8f9fa',
-    padding: 16,
-    marginBottom: 12,
-    borderRadius: 8,
+    backgroundColor: '#fff',
+    padding: 20,
+    marginBottom: 16,
+    borderRadius: 12,
     borderLeftWidth: 4,
     borderLeftColor: '#007AFF',
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
   itemHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: 12,
   },
   dateText: {
     fontSize: 16,
     fontWeight: '600',
+    color: '#333',
   },
   intensityContainer: {
     backgroundColor: '#007AFF',
-    paddingHorizontal: 8,
-    paddingVertical: 4,
-    borderRadius: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 16,
   },
   intensityText: {
     color: 'white',
@@ -186,19 +213,22 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   detailsText: {
-    fontSize: 14,
-    color: '#333',
-    marginBottom: 4,
+    fontSize: 16,
+    color: '#555',
+    marginBottom: 8,
   },
   secondaryText: {
     fontSize: 14,
-    color: '#666',
-    marginBottom: 2,
+    color: '#777',
+    marginBottom: 4,
   },
   notesText: {
     fontSize: 14,
-    color: '#333',
+    color: '#555',
     fontStyle: 'italic',
-    marginTop: 4,
+    marginTop: 8,
+    paddingTop: 8,
+    borderTopWidth: 1,
+    borderTopColor: '#f0f0f0',
   },
 });

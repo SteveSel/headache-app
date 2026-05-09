@@ -84,89 +84,112 @@ export default function NewHeadacheScreen() {
         <Text style={styles.subtitle}>Record details about your current headache</Text>
       </View>
 
-      <View style={styles.form}>
-        <View style={styles.field}>
-          <Text style={styles.label}>Intensity (1-10)</Text>
-          <View style={styles.pickerContainer}>
-            <Picker
-              selectedValue={data.intensity}
-              onValueChange={(value) => updateField('intensity', value)}
-              style={styles.picker}
-            >
-              {Array.from({ length: 10 }, (_, i) => i + 1).map(num => (
-                <Picker.Item key={num} label={num.toString()} value={num} />
-              ))}
-            </Picker>
+      {/* Basic Information Section */}
+      <View style={styles.section}>
+        <View style={styles.sectionHeader}>
+          <FontAwesome name="info-circle" size={20} color="#007AFF" />
+          <Text style={styles.sectionTitle}>Basic Information</Text>
+        </View>
+        <View style={styles.sectionContent}>
+          <View style={styles.row}>
+            <View style={[styles.field, styles.halfField]}>
+              <Text style={styles.label}>Intensity</Text>
+              <View style={styles.pickerContainer}>
+                <Picker
+                  selectedValue={data.intensity}
+                  onValueChange={(value) => updateField('intensity', value)}
+                  style={styles.picker}
+                >
+                  {Array.from({ length: 10 }, (_, i) => i + 1).map(num => (
+                    <Picker.Item key={num} label={`${num}/10`} value={num} />
+                  ))}
+                </Picker>
+              </View>
+            </View>
+            <View style={[styles.field, styles.halfField]}>
+              <Text style={styles.label}>Duration</Text>
+              <TextInput
+                style={styles.input}
+                value={data.duration.toString()}
+                onChangeText={(text) => updateField('duration', parseFloat(text) || 0)}
+                keyboardType="numeric"
+                placeholder="2.5"
+              />
+            </View>
+          </View>
+          <View style={styles.field}>
+            <Text style={styles.label}>Location</Text>
+            <TextInput
+              style={styles.input}
+              value={data.location}
+              onChangeText={(text) => updateField('location', text)}
+              placeholder="e.g., Right temple, Frontal"
+            />
           </View>
         </View>
+      </View>
 
-        <View style={styles.field}>
-          <Text style={styles.label}>Duration (hours)</Text>
-          <TextInput
-            style={styles.input}
-            value={data.duration.toString()}
-            onChangeText={(text) => updateField('duration', parseFloat(text) || 0)}
-            keyboardType="numeric"
-            placeholder="e.g., 2.5"
-          />
+      {/* Triggers & Symptoms Section */}
+      <View style={styles.section}>
+        <View style={styles.sectionHeader}>
+          <FontAwesome name="exclamation-triangle" size={20} color="#FF9500" />
+          <Text style={styles.sectionTitle}>Triggers & Symptoms</Text>
         </View>
-
-        <View style={styles.field}>
-          <Text style={styles.label}>Location</Text>
-          <TextInput
-            style={styles.input}
-            value={data.location}
-            onChangeText={(text) => updateField('location', text)}
-            placeholder="e.g., Right temple, Frontal"
-          />
+        <View style={styles.sectionContent}>
+          <View style={styles.field}>
+            <Text style={styles.label}>What triggered it?</Text>
+            <TextInput
+              style={[styles.input, styles.multilineInput]}
+              value={data.triggers}
+              onChangeText={(text) => updateField('triggers', text)}
+              placeholder="e.g., Stress, Lack of sleep, Weather (comma-separated)"
+              multiline
+              numberOfLines={2}
+            />
+          </View>
+          <View style={styles.field}>
+            <Text style={styles.label}>Symptoms experienced</Text>
+            <TextInput
+              style={[styles.input, styles.multilineInput]}
+              value={data.symptoms}
+              onChangeText={(text) => updateField('symptoms', text)}
+              placeholder="e.g., Throbbing pain, Nausea, Sensitivity to light (comma-separated)"
+              multiline
+              numberOfLines={3}
+            />
+          </View>
         </View>
+      </View>
 
-        <View style={styles.field}>
-          <Text style={styles.label}>Triggers</Text>
-          <TextInput
-            style={[styles.input, styles.multilineInput]}
-            value={data.triggers}
-            onChangeText={(text) => updateField('triggers', text)}
-            placeholder="e.g., Stress, Lack of sleep, Weather (comma-separated)"
-            multiline
-            numberOfLines={2}
-          />
+      {/* Relief & Notes Section */}
+      <View style={styles.section}>
+        <View style={styles.sectionHeader}>
+          <FontAwesome name="medkit" size={20} color="#34C759" />
+          <Text style={styles.sectionTitle}>Relief & Notes</Text>
         </View>
-
-        <View style={styles.field}>
-          <Text style={styles.label}>Symptoms</Text>
-          <TextInput
-            style={[styles.input, styles.multilineInput]}
-            value={data.symptoms}
-            onChangeText={(text) => updateField('symptoms', text)}
-            placeholder="e.g., Throbbing pain, Nausea, Sensitivity to light (comma-separated)"
-            multiline
-            numberOfLines={3}
-          />
-        </View>
-
-        <View style={styles.field}>
-          <Text style={styles.label}>Medications Taken</Text>
-          <TextInput
-            style={[styles.input, styles.multilineInput]}
-            value={data.medications}
-            onChangeText={(text) => updateField('medications', text)}
-            placeholder="e.g., Ibuprofen 400mg, Caffeine (comma-separated)"
-            multiline
-            numberOfLines={2}
-          />
-        </View>
-
-        <View style={styles.field}>
-          <Text style={styles.label}>Additional Notes</Text>
-          <TextInput
-            style={[styles.input, styles.multilineInput]}
-            value={data.notes}
-            onChangeText={(text) => updateField('notes', text)}
-            placeholder="Any other details..."
-            multiline
-            numberOfLines={3}
-          />
+        <View style={styles.sectionContent}>
+          <View style={styles.field}>
+            <Text style={styles.label}>Medications taken</Text>
+            <TextInput
+              style={[styles.input, styles.multilineInput]}
+              value={data.medications}
+              onChangeText={(text) => updateField('medications', text)}
+              placeholder="e.g., Ibuprofen 400mg, Caffeine (comma-separated)"
+              multiline
+              numberOfLines={2}
+            />
+          </View>
+          <View style={styles.field}>
+            <Text style={styles.label}>Additional notes</Text>
+            <TextInput
+              style={[styles.input, styles.multilineInput]}
+              value={data.notes}
+              onChangeText={(text) => updateField('notes', text)}
+              placeholder="Any other details about this headache..."
+              multiline
+              numberOfLines={3}
+            />
+          </View>
         </View>
       </View>
 
@@ -199,31 +222,69 @@ export default function NewHeadacheScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#fff',
+    backgroundColor: '#f5f5f5',
   },
   header: {
     padding: 20,
     paddingTop: 60,
-    backgroundColor: '#f8f9fa',
+    backgroundColor: '#fff',
+    borderBottomWidth: 1,
+    borderBottomColor: '#e1e1e1',
   },
   title: {
-    fontSize: 24,
+    fontSize: 28,
     fontWeight: 'bold',
     marginBottom: 8,
+    color: '#333',
   },
   subtitle: {
     fontSize: 16,
     color: '#666',
   },
-  form: {
-    padding: 20,
+  section: {
+    margin: 16,
+    marginBottom: 8,
+    backgroundColor: '#fff',
+    borderRadius: 12,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    padding: 16,
+    paddingBottom: 12,
+    borderBottomWidth: 1,
+    borderBottomColor: '#f0f0f0',
+  },
+  sectionTitle: {
+    fontSize: 18,
+    fontWeight: '600',
+    marginLeft: 12,
+    color: '#333',
+  },
+  sectionContent: {
+    padding: 16,
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
   field: {
-    marginBottom: 20,
+    marginBottom: 16,
+  },
+  halfField: {
+    flex: 0.48,
   },
   label: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: '500',
     marginBottom: 8,
     color: '#333',
   },
@@ -233,7 +294,8 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: 12,
     fontSize: 16,
-    backgroundColor: '#fff',
+    backgroundColor: '#fafafa',
+    color: '#333',
   },
   multilineInput: {
     minHeight: 80,
@@ -243,14 +305,16 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#ddd',
     borderRadius: 8,
-    backgroundColor: '#fff',
+    backgroundColor: '#fafafa',
   },
   picker: {
     height: 50,
+    color: '#333',
   },
   buttonContainer: {
     padding: 20,
     paddingBottom: 40,
+    backgroundColor: '#f5f5f5',
   },
   saveButton: {
     backgroundColor: '#007AFF',

@@ -31,30 +31,28 @@ export default function DashboardScreen() {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Headache Tracker</Text>
-      <Text style={styles.subtitle}>Track and manage your headaches</Text>
+      <View style={styles.content}>
+        <Text style={styles.title}>Headache Tracker</Text>
+        <Text style={styles.subtitle}>Track and manage your headaches</Text>
 
-      <View style={styles.separator} lightColor="#eee" darkColor="rgba(255,255,255,0.1)" />
-
-      <View style={styles.statsContainer}>
-        <Text style={styles.statsTitle}>This Week</Text>
-        <Text style={styles.statsValue}>
-          {loading ? '...' : stats.thisWeekCount} headache{stats.thisWeekCount !== 1 ? 's' : ''}
-        </Text>
-        <Text style={styles.statsSubtitle}>
-          {loading ? 'Loading...' : stats.totalHeadaches === 0 ? 'No data yet' : `${stats.totalHeadaches} total recorded`}
-        </Text>
-        {stats.averageIntensity > 0 && (
-          <Text style={styles.averageText}>
-            Avg intensity: {stats.averageIntensity}/10
+        <View style={styles.statsCard}>
+          <Text style={styles.statsTitle}>This Week</Text>
+          <Text style={styles.statsValue}>
+            {loading ? '...' : stats.thisWeekCount} headache{stats.thisWeekCount !== 1 ? 's' : ''}
           </Text>
-        )}
-      </View>
+          <Text style={styles.statsSubtitle}>
+            {loading ? 'Loading...' : stats.totalHeadaches === 0 ? 'No data yet' : `${stats.totalHeadaches} total recorded`}
+          </Text>
+          {stats.averageIntensity > 0 && (
+            <Text style={styles.averageText}>
+              Avg intensity: {stats.averageIntensity}/10
+            </Text>
+          )}
+        </View>
 
-      <View style={styles.buttonContainer}>
         <Link href="/new-headache" asChild>
           <Pressable style={styles.addButton}>
-            <FontAwesome name="plus" size={20} color="white" />
+            <FontAwesome name="plus" size={24} color="white" />
             <Text style={styles.addButtonText}>Log New Headache</Text>
           </Pressable>
         </Link>
@@ -66,75 +64,84 @@ export default function DashboardScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
+    backgroundColor: '#f5f5f5',
+  },
+  content: {
+    flex: 1,
     padding: 20,
   },
   title: {
-    fontSize: 28,
+    fontSize: 32,
     fontWeight: 'bold',
     marginBottom: 8,
+    color: '#333',
+    textAlign: 'center',
   },
   subtitle: {
-    fontSize: 16,
+    fontSize: 18,
     color: '#666',
-    marginBottom: 30,
-  },
-  separator: {
-    marginVertical: 30,
-    height: 1,
-    width: '80%',
-  },
-  statsContainer: {
-    alignItems: 'center',
+    textAlign: 'center',
     marginBottom: 40,
   },
+  statsCard: {
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    padding: 24,
+    marginBottom: 24,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 4,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 8,
+    elevation: 5,
+    alignItems: 'center',
+  },
   statsTitle: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: '600',
-    marginBottom: 8,
+    marginBottom: 12,
+    color: '#333',
   },
   statsValue: {
-    fontSize: 36,
+    fontSize: 48,
     fontWeight: 'bold',
     color: '#007AFF',
+    marginBottom: 8,
   },
   statsSubtitle: {
-    fontSize: 14,
+    fontSize: 16,
     color: '#666',
-    marginTop: 4,
+    textAlign: 'center',
   },
   averageText: {
-    fontSize: 14,
+    fontSize: 16,
     color: '#007AFF',
-    marginTop: 8,
+    marginTop: 12,
     fontWeight: '500',
-  },
-  buttonContainer: {
-    width: '100%',
-    paddingHorizontal: 40,
   },
   addButton: {
     backgroundColor: '#007AFF',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 16,
-    paddingHorizontal: 24,
-    borderRadius: 12,
+    paddingVertical: 18,
+    paddingHorizontal: 32,
+    borderRadius: 16,
     shadowColor: '#000',
     shadowOffset: {
       width: 0,
-      height: 2,
+      height: 4,
     },
-    shadowOpacity: 0.1,
-    shadowRadius: 4,
-    elevation: 3,
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+    elevation: 6,
   },
   addButtonText: {
     color: 'white',
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: '600',
-    marginLeft: 8,
+    marginLeft: 12,
   },
 });
